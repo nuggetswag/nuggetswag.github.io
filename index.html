@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title> Mi Abi ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lobster', cursive; /* Fuente */
+            text-align: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            max-width: 90%;
+        }
+        h1 {
+            color: #ff3366;
+            font-size: 1.5rem;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Lobster', cursive; /* Fuente para los botones */
+        }
+        .btn-yes {
+            background: #28a745;
+            color: white;
+        }
+        .btn-no {
+            background: #dc3545;
+            color: white;
+            position: absolute;
+        }
+        #surpriseImg {
+            display: none;
+            margin-top: 15px;
+            max-width: 80%;
+            border-radius: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .small-img {
+            width: 250px !important; /* tamaño forzado */
+            height: auto;
+            border-radius: 50%;
+        }
+        .medium-img {
+            width: 200px !important; /* tamaño forzado */
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will you be me valentine? </h1>
+        <button class="btn btn-yes" onclick="acceptLove()">Sí ❤️</button>
+        <button class="btn btn-no" onclick="moveNo()">No 💔</button>
+        <img id="surpriseImg" />
+    </div>
+    <script>
+        let noClickCount = 0;
+        const surpriseImages = [
+            'yo.jpeg',
+            'enojao.gif',
+            'holdinghead.gif'
+        ];
+
+        // Función que mueve el botón 'No' cuando se presiona
+        function moveNo() {
+            noClickCount++;
+            const button = document.querySelector('.btn-no');
+            const maxX = window.innerWidth - button.offsetWidth;
+            const maxY = window.innerHeight - button.offsetHeight;
+            button.style.left = Math.random() * maxX + 'px';
+            button.style.top = Math.random() * maxY + 'px';
+
+            // Muestra la imagen sorpresa al hacer clic en "No"
+            const surpriseImg = document.getElementById('surpriseImg');
+            surpriseImg.src = surpriseImages[noClickCount % surpriseImages.length];
+            surpriseImg.style.display = 'block'; // Mostrar la imagen al hacer clic
+            if (surpriseImg.src.includes('yo.jpeg')) {
+                surpriseImg.classList.add('small-img');
+                surpriseImg.classList.remove('medium-img');
+            } else if (surpriseImg.src.includes('holdinghead.gif')) {
+                surpriseImg.classList.add('medium-img');
+                surpriseImg.classList.remove('small-img');
+            } else {
+                surpriseImg.classList.remove('small-img', 'medium-img');
+            }
+        }
+
+        // Función que se ejecuta cuando se presiona el botón "Sí"
+        function acceptLove() {
+            alert('MAS TE VALE BRO 🔫');
+            window.location.href = 'si.html'; // Aquí puedes poner la siguiente sección o redirección
+        }
+    </script>
+</body>
+</html>
